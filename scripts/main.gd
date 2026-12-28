@@ -19,6 +19,9 @@ var rename_dialog := preload("res://scripts/library_dialog.gd").new()
 var name_field := LineEdit.new()
 var fingers := {}
 var stage := preload("res://scripts/stage.gd").new()
+const Outpost := preload("res://scripts/outpost.gd")
+var outpost: Outpost
+var menu_layer := CanvasLayer.new()
 var armory := preload("res://scripts/armory.gd").new()
 var hud := preload("res://scripts/hud.gd").new()
 var paths := PackedStringArray(Roster.IDS)
@@ -56,7 +59,7 @@ func _ready():
 	bg.add_child(platform)
 	platform.stage = stage
 	add_child(stage)
-	var ui := CanvasLayer.new()
+	var ui := menu_layer
 	ui.layer = 2
 	add_child(ui)
 	var fade := ColorRect.new()
@@ -68,6 +71,7 @@ func _ready():
 	ui.add_child(hud)
 	armory.hud = hud
 	ui.add_child(armory)
+	hud._button(armory,Rect2(976,37,196,54),"Test level",_enter_base,_level_button)
 	armory.changed.connect(func(active):
 		fingers.clear()
 		dragging = false
@@ -141,6 +145,40 @@ func _ready():
 	_resume_portrait()
 	if DisplayServer.get_name() != "headless":
 		_portraits()
+
+func _level_button(b: Button,hot: bool):
+	hud._box(b,Rect2(Vector2.ZERO,b.size),hud.ACCENT if hot else hud.DARK,11,hud.ACCENT)
+	hud._text(b,"Test level",37,35,23,Color("102335") if hot else hud.ACCENT,hud.title)
+
+func _enter_base():
+	if outpost or hud.busy: return
+	fingers.clear()
+	dragging = false
+	menu_layer.hide()
+	stage.hide()
+	stage.process_mode = Node.PROCESS_MODE_DISABLED
+	platform.hide()
+	armory.pivot.hide()
+	armory.lighting.hide()
+	outpost = load("res://outpost.tscn").instantiate()
+	outpost.hud = hud
+	if hud.selected >= Roster.COUNT and hud.failed < 0: outpost.imported_mesh = stage.actor_mesh.mesh
+	outpost.weapon_index = armory.selected
+	outpost.leave.connect(_leave_base)
+	add_child(outpost)
+
+func _leave_base():
+	outpost.queue_free()
+	outpost = null
+	menu_layer.show()
+	var weapons := armory.viewer.visible
+	stage.visible = not weapons
+	stage.process_mode = Node.PROCESS_MODE_INHERIT
+	platform.visible = not weapons
+	armory.pivot.visible = weapons
+	armory.lighting.visible = weapons
+	if weapons: armory.camera.make_current()
+	else: stage.camera.make_current()
 
 func _portraits():
 	for i in Roster.COUNT:
@@ -366,7 +404,7 @@ func _pick():
 	picker.popup_centered_ratio(0.75)
 
 func _drop(files: PackedStringArray):
-	if armory.viewer.visible: return
+	if outpost or armory.viewer.visible: return
 	if files.size() == 0 or hud.busy or confirm.visible or rename_dialog.visible or exit_dialog.visible: return
 	if not hud.library: _toggle()
 	for path in files:
@@ -555,6 +593,7 @@ func _notice(value: String, timed := true):
 			hud.queue_redraw()
 
 func _process(dt):
+	if outpost: return
 	if light_dirty:
 		save_delay -= dt
 		if save_delay<=0: _save()
@@ -583,6 +622,11 @@ func _request_exit():
 	exit_dialog.open_exit()
 
 func _input(event):
+	if outpost:
+		if event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed and not event.echo:
+			get_viewport().set_input_as_handled()
+			_leave_base()
+		return
 	if armory.viewer.visible:
 		if event is InputEventKey and event.pressed and not event.echo:
 			match event.keycode:
@@ -632,7 +676,7 @@ func _input(event):
 		fingers[event.index] = event.position
 
 func _unhandled_input(event):
-	if armory.viewer.visible and not (event is InputEventKey and event.keycode==KEY_F11): return
+	if (outpost or armory.viewer.visible) and not (event is InputEventKey and event.keycode==KEY_F11): return
 	if hud.busy or picker.visible or confirm.visible or rename_dialog.visible or exit_dialog.visible: return
 	if event.device == InputEvent.DEVICE_ID_EMULATION and event is InputEventMouse: return
 	if event is InputEventKey and event.pressed and not event.echo:

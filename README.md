@@ -33,6 +33,23 @@ Choose **Weapons** from the portrait or character library. Pick a silhouette or 
 
 [Weapon geometry](scripts/weapon.gd) is generated in Godot. Each model uses metres, with +X pointing along the barrel or blade and +Y up. Its local children include `PrimaryGrip`, `SupportGrip` and either `Muzzle` or `Tip`. Only the viewer recenters the model for inspection.
 
+## Outpost 07
+
+Choose **Test level** from the main menu or either viewer. **Operator** cycles the six built-in characters and the imported model if one was selected on entry. **Weapon** cycles all eight models on the inspection stand. The operator stays in a stationary pose while you explore.
+
+![An operator and a Stratus rifle at the deployment point in Outpost 07](docs/screenshots/outpost.webp)
+
+Use **Overview** to see the base and **Deployment** to return to the operator. The **Camera** arrows jump between those views and the ramp, stairs, ladders, rubble and cover. Choose **Menu** or press Esc to return to your previous viewer.
+
+| Camera action | Mouse and keyboard | Touch |
+| --- | --- | --- |
+| Orbit | Left-drag | Drag |
+| Pan | Right-drag or middle-drag | Move two fingers together |
+| Zoom | Wheel | Pinch |
+| Move around the yard | WASD, Q/E for height, Shift for speed | Pan and zoom or use the camera arrows |
+
+The [Godot level](outpost.tscn) combines [22 reusable GLB models](art/outpost) on a 48 × 40 m apron. The ramp and twelve 20 cm steps reach a shared 2.4 m deck with two ladders. The low and high barriers measure 0.97 m and 2.15 m. The level creates static collision shapes at runtime and leaves the scenery beyond the walls decorative. The camera can move through geometry to inspect the layout.
+
 ## Import MMD models
 
 Choose **Import MMD** and select a PMX, PMD, ZIP or supported RAR file. If an archive contains several models, choose one variant. You can also drop a file into the window.

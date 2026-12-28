@@ -121,7 +121,7 @@ func toggle_pause():
 	paused = not paused
 	set_rate(rate)
 
-func _model(mesh: ArrayMesh) -> Node3D:
+static func make_model(mesh: ArrayMesh) -> Node3D:
 	var actor := MeshInstance3D.new()
 	actor.mesh = mesh
 	var box := mesh.get_aabb()
@@ -148,7 +148,7 @@ func display(mesh: ArrayMesh):
 	if character:
 		pivot.remove_child(character)
 		character.queue_free()
-	character = _model(mesh)
+	character = make_model(mesh)
 	secondary = character.get_node_or_null("Secondary")
 	lighting = Vector4.ONE
 	contact.set_shader_parameter("strength",0.29)
@@ -388,7 +388,7 @@ func portrait(mesh: ArrayMesh, hidden: Dictionary = {}) -> ImageTexture:
 	add_child(vp)
 	var studio := Node3D.new()
 	vp.add_child(studio)
-	var model := _model(mesh)
+	var model := make_model(mesh)
 	# The roster portrait has a resting skeleton and always uses open lids.
 	if mesh.has_meta("tailored"):
 		var portrait_mesh: MeshInstance3D = model.get_node("Rig").get_child(0)

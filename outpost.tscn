@@ -1,0 +1,1840 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://art/outpost/Apron.glb" id="1"]
+[ext_resource type="PackedScene" path="res://art/outpost/Beacon.glb" id="2"]
+[ext_resource type="PackedScene" path="res://art/outpost/Bridge.glb" id="3"]
+[ext_resource type="PackedScene" path="res://art/outpost/Case.glb" id="4"]
+[ext_resource type="PackedScene" path="res://art/outpost/Cell.glb" id="5"]
+[ext_resource type="PackedScene" path="res://art/outpost/Dish.glb" id="6"]
+[ext_resource type="PackedScene" path="res://art/outpost/Freight.glb" id="7"]
+[ext_resource type="PackedScene" path="res://art/outpost/FullCover.glb" id="8"]
+[ext_resource type="PackedScene" path="res://art/outpost/HalfCover.glb" id="9"]
+[ext_resource type="PackedScene" path="res://art/outpost/Hangar.glb" id="10"]
+[ext_resource type="PackedScene" path="res://art/outpost/Ladder.glb" id="11"]
+[ext_resource type="PackedScene" path="res://art/outpost/Mesa.glb" id="12"]
+[ext_resource type="PackedScene" path="res://art/outpost/Peak.glb" id="13"]
+[ext_resource type="PackedScene" path="res://art/outpost/Pennant.glb" id="14"]
+[ext_resource type="PackedScene" path="res://art/outpost/Rack.glb" id="15"]
+[ext_resource type="PackedScene" path="res://art/outpost/Railing.glb" id="16"]
+[ext_resource type="PackedScene" path="res://art/outpost/Ramp.glb" id="17"]
+[ext_resource type="PackedScene" path="res://art/outpost/Rubble.glb" id="18"]
+[ext_resource type="PackedScene" path="res://art/outpost/Stair.glb" id="19"]
+[ext_resource type="PackedScene" path="res://art/outpost/Tower.glb" id="20"]
+[ext_resource type="PackedScene" path="res://art/outpost/Wall.glb" id="21"]
+[ext_resource type="PackedScene" path="res://art/outpost/WarningStrip.glb" id="22"]
+[ext_resource type="Script" path="res://scripts/outpost.gd" id="base"]
+
+[sub_resource type="StandardMaterial3D" id="plateauMat"]
+albedo_color = Color(0.52,0.44,0.44,1)
+[sub_resource type="PlaneMesh" id="plateau"]
+material = SubResource("plateauMat")
+size = Vector2(200,200)
+
+[sub_resource type="StandardMaterial3D" id="goldMat"]
+albedo_color = Color(1,0.59,0.11,1)
+[sub_resource type="PlaneMesh" id="gold"]
+material = SubResource("goldMat")
+size = Vector2(1,1)
+
+[sub_resource type="StandardMaterial3D" id="whiteMat"]
+albedo_color = Color(0.89,0.95,1,1)
+[sub_resource type="PlaneMesh" id="white"]
+material = SubResource("whiteMat")
+size = Vector2(1,1)
+
+[node name="Outpost07" type="Node3D"]
+script = ExtResource("base")
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Apron1" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, -18)
+
+[node name="Apron2" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, -14)
+
+[node name="Apron3" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, -10)
+
+[node name="Apron4" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, -6)
+
+[node name="Apron5" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, -2)
+
+[node name="Apron6" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, 2)
+
+[node name="Apron7" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, 6)
+
+[node name="Apron8" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, 10)
+
+[node name="Apron9" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, 14)
+
+[node name="Apron10" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-22, 0, 18)
+
+[node name="Apron11" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, -18)
+
+[node name="Apron12" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, -14)
+
+[node name="Apron13" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, -10)
+
+[node name="Apron14" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, -6)
+
+[node name="Apron15" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, -2)
+
+[node name="Apron16" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, 2)
+
+[node name="Apron17" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, 6)
+
+[node name="Apron18" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, 10)
+
+[node name="Apron19" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, 14)
+
+[node name="Apron20" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-18, 0, 18)
+
+[node name="Apron21" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, -18)
+
+[node name="Apron22" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, -14)
+
+[node name="Apron23" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, -10)
+
+[node name="Apron24" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, -6)
+
+[node name="Apron25" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, -2)
+
+[node name="Apron26" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, 2)
+
+[node name="Apron27" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, 6)
+
+[node name="Apron28" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, 10)
+
+[node name="Apron29" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, 14)
+
+[node name="Apron30" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-14, 0, 18)
+
+[node name="Apron31" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, -18)
+
+[node name="Apron32" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, -14)
+
+[node name="Apron33" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, -10)
+
+[node name="Apron34" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, -6)
+
+[node name="Apron35" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, -2)
+
+[node name="Apron36" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, 2)
+
+[node name="Apron37" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, 6)
+
+[node name="Apron38" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, 10)
+
+[node name="Apron39" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, 14)
+
+[node name="Apron40" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-10, 0, 18)
+
+[node name="Apron41" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, -18)
+
+[node name="Apron42" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, -14)
+
+[node name="Apron43" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, -10)
+
+[node name="Apron44" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, -6)
+
+[node name="Apron45" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, -2)
+
+[node name="Apron46" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, 2)
+
+[node name="Apron47" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, 6)
+
+[node name="Apron48" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, 10)
+
+[node name="Apron49" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, 14)
+
+[node name="Apron50" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-6, 0, 18)
+
+[node name="Apron51" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, -18)
+
+[node name="Apron52" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, -14)
+
+[node name="Apron53" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, -10)
+
+[node name="Apron54" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, -6)
+
+[node name="Apron55" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, -2)
+
+[node name="Apron56" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, 2)
+
+[node name="Apron57" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, 6)
+
+[node name="Apron58" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, 10)
+
+[node name="Apron59" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, 14)
+
+[node name="Apron60" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(-2, 0, 18)
+
+[node name="Apron61" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, -18)
+
+[node name="Apron62" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, -14)
+
+[node name="Apron63" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, -10)
+
+[node name="Apron64" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, -6)
+
+[node name="Apron65" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, -2)
+
+[node name="Apron66" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, 2)
+
+[node name="Apron67" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, 6)
+
+[node name="Apron68" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, 10)
+
+[node name="Apron69" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, 14)
+
+[node name="Apron70" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(2, 0, 18)
+
+[node name="Apron71" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, -18)
+
+[node name="Apron72" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, -14)
+
+[node name="Apron73" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, -10)
+
+[node name="Apron74" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, -6)
+
+[node name="Apron75" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, -2)
+
+[node name="Apron76" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, 2)
+
+[node name="Apron77" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, 6)
+
+[node name="Apron78" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, 10)
+
+[node name="Apron79" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, 14)
+
+[node name="Apron80" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(6, 0, 18)
+
+[node name="Apron81" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, -18)
+
+[node name="Apron82" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, -14)
+
+[node name="Apron83" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, -10)
+
+[node name="Apron84" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, -6)
+
+[node name="Apron85" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, -2)
+
+[node name="Apron86" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, 2)
+
+[node name="Apron87" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, 6)
+
+[node name="Apron88" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, 10)
+
+[node name="Apron89" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, 14)
+
+[node name="Apron90" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(10, 0, 18)
+
+[node name="Apron91" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, -18)
+
+[node name="Apron92" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, -14)
+
+[node name="Apron93" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, -10)
+
+[node name="Apron94" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, -6)
+
+[node name="Apron95" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, -2)
+
+[node name="Apron96" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, 2)
+
+[node name="Apron97" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, 6)
+
+[node name="Apron98" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, 10)
+
+[node name="Apron99" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, 14)
+
+[node name="Apron100" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(14, 0, 18)
+
+[node name="Apron101" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, -18)
+
+[node name="Apron102" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, -14)
+
+[node name="Apron103" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, -10)
+
+[node name="Apron104" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, -6)
+
+[node name="Apron105" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, -2)
+
+[node name="Apron106" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, 2)
+
+[node name="Apron107" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, 6)
+
+[node name="Apron108" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, 10)
+
+[node name="Apron109" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, 14)
+
+[node name="Apron110" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(18, 0, 18)
+
+[node name="Apron111" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, -18)
+
+[node name="Apron112" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, -14)
+
+[node name="Apron113" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, -10)
+
+[node name="Apron114" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, -6)
+
+[node name="Apron115" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, -2)
+
+[node name="Apron116" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, 2)
+
+[node name="Apron117" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, 6)
+
+[node name="Apron118" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, 10)
+
+[node name="Apron119" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, 14)
+
+[node name="Apron120" parent="Terrain" instance=ExtResource("1")]
+position = Vector3(22, 0, 18)
+
+[node name="Crossing" type="Node3D" parent="."]
+
+[node name="Bridge1" parent="Crossing" instance=ExtResource("3")]
+position = Vector3(-6, 0, -6)
+
+[node name="Railing1" parent="Crossing" instance=ExtResource("16")]
+position = Vector3(-6, 2.4, -7.93)
+
+[node name="Bridge2" parent="Crossing" instance=ExtResource("3")]
+position = Vector3(-2, 0, -6)
+
+[node name="Railing2" parent="Crossing" instance=ExtResource("16")]
+position = Vector3(-2, 2.4, -7.93)
+
+[node name="Bridge3" parent="Crossing" instance=ExtResource("3")]
+position = Vector3(2, 0, -6)
+
+[node name="Railing3" parent="Crossing" instance=ExtResource("16")]
+position = Vector3(2, 2.4, -7.93)
+
+[node name="Bridge4" parent="Crossing" instance=ExtResource("3")]
+position = Vector3(6, 0, -6)
+
+[node name="Railing4" parent="Crossing" instance=ExtResource("16")]
+position = Vector3(6, 2.4, -7.93)
+
+[node name="Railing5" parent="Crossing" instance=ExtResource("16")]
+position = Vector3(-7.92, 2.4, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Ladder1" parent="Crossing" instance=ExtResource("11")]
+position = Vector3(-2, 0, -3.74)
+
+[node name="WarningStrip1" parent="Crossing" instance=ExtResource("22")]
+position = Vector3(-6, 0, 2.32)
+
+[node name="Railing6" parent="Crossing" instance=ExtResource("16")]
+position = Vector3(7.92, 2.4, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Ladder2" parent="Crossing" instance=ExtResource("11")]
+position = Vector3(2, 0, -3.74)
+
+[node name="WarningStrip2" parent="Crossing" instance=ExtResource("22")]
+position = Vector3(6, 0, 2.32)
+
+[node name="Ramp1" parent="Crossing" instance=ExtResource("17")]
+position = Vector3(-6, 0, -1)
+
+[node name="Stair1" parent="Crossing" instance=ExtResource("19")]
+position = Vector3(6, 0, -1)
+
+[node name="CoverLane" type="Node3D" parent="."]
+
+[node name="HalfCover1" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(4, 0, 4.6)
+rotation = Vector3(0, -0.20944, 0)
+
+[node name="HalfCover2" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(-4, 0, 4.6)
+rotation = Vector3(0, 0.20944, 0)
+
+[node name="HalfCover3" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(-2.4, 0, -0.45)
+
+[node name="HalfCover4" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(10, 0, 1)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="HalfCover5" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(14, 0, 5)
+
+[node name="HalfCover6" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(9, 0, 10)
+
+[node name="HalfCover7" parent="CoverLane" instance=ExtResource("9")]
+position = Vector3(-10, 0, -6)
+
+[node name="FullCover1" parent="CoverLane" instance=ExtResource("8")]
+position = Vector3(-8, 0, 6)
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="FullCover2" parent="CoverLane" instance=ExtResource("8")]
+position = Vector3(8, 0, 6)
+rotation = Vector3(0, -0.785398, 0)
+
+[node name="FullCover3" parent="CoverLane" instance=ExtResource("8")]
+position = Vector3(11, 0, -3)
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="FullCover4" parent="CoverLane" instance=ExtResource("8")]
+position = Vector3(14, 0, 1)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="FullCover5" parent="CoverLane" instance=ExtResource("8")]
+position = Vector3(13, 0, 9)
+
+[node name="FullCover6" parent="CoverLane" instance=ExtResource("8")]
+position = Vector3(-10, 0, 1)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="DebrisField" type="Node3D" parent="."]
+
+[node name="Rubble1" parent="DebrisField" instance=ExtResource("18")]
+position = Vector3(-2.6, 0, 2.2)
+rotation = Vector3(0, 0.506145, 0)
+
+[node name="Rubble2" parent="DebrisField" instance=ExtResource("18")]
+position = Vector3(-12, 0, 4)
+
+[node name="Rubble3" parent="DebrisField" instance=ExtResource("18")]
+position = Vector3(-14, 0, 7)
+rotation = Vector3(0, 0.785398, 0)
+
+[node name="Rubble4" parent="DebrisField" instance=ExtResource("18")]
+position = Vector3(-12, 0, 10)
+rotation = Vector3(0, 1.39626, 0)
+
+[node name="Rubble5" parent="DebrisField" instance=ExtResource("18")]
+position = Vector3(-17, 0, 5)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Garrison" type="Node3D" parent="."]
+
+[node name="Hangar1" parent="Garrison" instance=ExtResource("10")]
+position = Vector3(0, 0, -14)
+
+[node name="Hangar2" parent="Garrison" instance=ExtResource("10")]
+position = Vector3(-18, 0, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Hangar3" parent="Garrison" instance=ExtResource("10")]
+position = Vector3(18, 0, -7)
+rotation = Vector3(0, -1.5708, 0)
+
+[node name="Hangar4" parent="Garrison" instance=ExtResource("10")]
+position = Vector3(-10, 0, 15)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Tower1" parent="Garrison" instance=ExtResource("20")]
+position = Vector3(-11, 0, -12)
+
+[node name="Tower2" parent="Garrison" instance=ExtResource("20")]
+position = Vector3(18, 0, 12)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Dish1" parent="Garrison" instance=ExtResource("6")]
+position = Vector3(1, 6, -14)
+rotation = Vector3(0, -0.418879, 0)
+
+[node name="Dish2" parent="Garrison" instance=ExtResource("6")]
+position = Vector3(-18, 6, -6)
+rotation = Vector3(0, 1.0472, 0)
+
+[node name="Dish3" parent="Garrison" instance=ExtResource("6")]
+position = Vector3(-10, 6, 15)
+rotation = Vector3(0, 2.82743, 0)
+
+[node name="Dish4" parent="Garrison" instance=ExtResource("6")]
+position = Vector3(11, 0, -13)
+rotation = Vector3(0, 0.610865, 0)
+
+[node name="Wall1" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-22, 0, -19.45)
+
+[node name="Wall2" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-18, 0, -19.45)
+
+[node name="Wall3" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-14, 0, -19.45)
+
+[node name="Wall4" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-10, 0, -19.45)
+
+[node name="Wall5" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-6, 0, -19.45)
+
+[node name="Wall6" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-2, 0, -19.45)
+
+[node name="Wall7" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(2, 0, -19.45)
+
+[node name="Wall8" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(6, 0, -19.45)
+
+[node name="Wall9" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(10, 0, -19.45)
+
+[node name="Wall10" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(14, 0, -19.45)
+
+[node name="Wall11" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(18, 0, -19.45)
+
+[node name="Wall12" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(22, 0, -19.45)
+
+[node name="Wall13" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, -18)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall14" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, -14)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall15" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, -10)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall16" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall17" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, -2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall18" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, 2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall19" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, 6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall20" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, 10)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall21" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, 14)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall22" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-23.5, 0, 18)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Beacon1" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-8.65, 0, -8)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Beacon2" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-10, 0, 8)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Beacon3" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-15, 0, 0)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Beacon4" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-4, 0, 14)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Beacon5" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-6, 0, 18)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Beacon6" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-21, 0, 15)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Beacon7" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(-21, 0, -14)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Wall23" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-22, 0, 19.45)
+
+[node name="Wall24" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-18, 0, 19.45)
+
+[node name="Wall25" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-14, 0, 19.45)
+
+[node name="Wall26" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-10, 0, 19.45)
+
+[node name="Wall27" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-6, 0, 19.45)
+
+[node name="Wall28" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(-2, 0, 19.45)
+
+[node name="Wall29" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(2, 0, 19.45)
+
+[node name="Wall30" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(6, 0, 19.45)
+
+[node name="Wall31" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(10, 0, 19.45)
+
+[node name="Wall32" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(14, 0, 19.45)
+
+[node name="Wall33" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(18, 0, 19.45)
+
+[node name="Wall34" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(22, 0, 19.45)
+
+[node name="Wall35" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, -18)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall36" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, -14)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall37" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, -10)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall38" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall39" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, -2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall40" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, 2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall41" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, 6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall42" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, 10)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall43" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, 14)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Wall44" parent="Garrison" instance=ExtResource("21")]
+position = Vector3(23.5, 0, 18)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Beacon8" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(8.65, 0, -8)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Beacon9" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(10, 0, 8)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Beacon10" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(15, 0, 0)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Beacon11" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(4, 0, 14)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Beacon12" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(6, 0, 18)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Beacon13" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(21, 0, 15)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Beacon14" parent="Garrison" instance=ExtResource("2")]
+position = Vector3(21, 0, -14)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Pennant1" parent="Garrison" instance=ExtResource("14")]
+position = Vector3(-4.16, 0, -8.85)
+
+[node name="Pennant2" parent="Garrison" instance=ExtResource("14")]
+position = Vector3(4.16, 0, -8.85)
+
+[node name="Pennant3" parent="Garrison" instance=ExtResource("14")]
+position = Vector3(-3.68, 0, 12)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Pennant4" parent="Garrison" instance=ExtResource("14")]
+position = Vector3(10, 0, 12)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="Supplies" type="Node3D" parent="."]
+
+[node name="Freight1" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(10, 0, -9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Freight2" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(-18, 0, 12)
+
+[node name="Freight3" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(18, 0, 4)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Freight4" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(5, 0, 17)
+
+[node name="Freight5" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(-20, 0, 2)
+
+[node name="Freight6" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(-6, 0, 18)
+
+[node name="Freight7" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(18, 0, -15)
+
+[node name="Freight8" parent="Supplies" instance=ExtResource("7")]
+position = Vector3(10, 2.5, -9)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Case1" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(1.4, 0, 15)
+
+[node name="Case2" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(2.74, 0, 14.8)
+
+[node name="Case3" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-6.4, 0, 8)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Case4" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-5.06, 0, 7.8)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Case5" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-6.4, 1.16, 8)
+rotation = Vector3(0, 0.645772, 0)
+
+[node name="Case6" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(6.45, 0, 7)
+rotation = Vector3(0, 0.261799, 0)
+
+[node name="Case7" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(7.79, 0, 6.8)
+rotation = Vector3(0, -0.261799, 0)
+
+[node name="Case8" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(6.45, 1.16, 7)
+rotation = Vector3(0, 0.558505, 0)
+
+[node name="Case9" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(10, 0, 2.8)
+
+[node name="Case10" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(11.34, 0, 2.6)
+
+[node name="Case11" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-11, 0, -3)
+rotation = Vector3(0, 0.436332, 0)
+
+[node name="Case12" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-9.66, 0, -3.2)
+rotation = Vector3(0, -0.436332, 0)
+
+[node name="Case13" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-11, 1.16, -3)
+rotation = Vector3(0, 0.733038, 0)
+
+[node name="Case14" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-3, 0, 14)
+
+[node name="Case15" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-1.66, 0, 13.8)
+
+[node name="Case16" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(16, 0, 7)
+
+[node name="Case17" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(17.34, 0, 6.8)
+
+[node name="Case18" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-19, 0, 9)
+rotation = Vector3(0, 0.349066, 0)
+
+[node name="Case19" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-17.66, 0, 8.8)
+rotation = Vector3(0, -0.349066, 0)
+
+[node name="Case20" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-19, 1.16, 9)
+rotation = Vector3(0, 0.645772, 0)
+
+[node name="Case21" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-2, 0, -9)
+
+[node name="Case22" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(-0.66, 0, -9.2)
+
+[node name="Case23" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(5, 0, -8.8)
+
+[node name="Case24" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(6.34, 0, -9)
+
+[node name="Case25" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(6, 0, 15)
+
+[node name="Case26" parent="Supplies" instance=ExtResource("4")]
+position = Vector3(7.34, 0, 14.8)
+
+[node name="Cell1" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-9, 0, 3)
+
+[node name="Cell2" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-7.65, 0, 3)
+
+[node name="Cell3" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(7, 0, 8.8)
+
+[node name="Cell4" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(8.35, 0, 8.8)
+
+[node name="Cell5" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(14, 0, -13)
+
+[node name="Cell6" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(15.35, 0, -13)
+
+[node name="Cell7" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-16, 0, 11)
+
+[node name="Cell8" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-14.65, 0, 11)
+
+[node name="Cell9" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-10, 0, 7)
+
+[node name="Cell10" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-8.65, 0, 7)
+
+[node name="Cell11" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(8, 0, -14)
+
+[node name="Cell12" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(9.35, 0, -14)
+
+[node name="Cell13" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(17, 0, 16)
+
+[node name="Cell14" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(18.35, 0, 16)
+
+[node name="Cell15" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-5, 0, -8.9)
+
+[node name="Cell16" parent="Supplies" instance=ExtResource("5")]
+position = Vector3(-3.65, 0, -8.9)
+
+[node name="Display" type="Node3D" parent="."]
+
+[node name="Rack1" parent="Display" instance=ExtResource("15")]
+position = Vector3(0.95, 0, 7)
+
+[node name="Horizon" type="Node3D" parent="."]
+
+[node name="Plateau" type="MeshInstance3D" parent="Horizon"]
+position = Vector3(0,-0.27,0)
+mesh = SubResource("plateau")
+cast_shadow = 0
+
+[node name="Mesa1" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(45.476, -3, 0)
+scale = Vector3(8.15006, 9.20023, 8.15006)
+
+[node name="Peak1" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-45.3217, -3, 41.5186)
+rotation = Vector3(0, 0.401426, 0)
+scale = Vector3(19.3647, 30.2408, 19.3647)
+
+[node name="Mesa2" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(4.13015, -3, -47.0644)
+rotation = Vector3(0, 0.802851, 0)
+scale = Vector3(8.52163, 10.3754, 8.52163)
+
+[node name="Peak2" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(35.0441, -3, 45.7078)
+rotation = Vector3(0, 1.20428, 0)
+scale = Vector3(14.1864, 26.1285, 14.1864)
+
+[node name="Mesa3" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-40.5563, -3, -7.17329)
+rotation = Vector3(0, 1.6057, 0)
+scale = Vector3(9.19303, 12.1991, 9.19303)
+
+[node name="Peak3" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(57.2894, -3, -36.4441)
+rotation = Vector3(0, 2.00713, 0)
+scale = Vector3(14.2044, 28.1424, 14.2044)
+
+[node name="Mesa4" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-12.1138, -3, 45.0663)
+rotation = Vector3(0, 2.40855, 0)
+scale = Vector3(8.03899, 13.4466, 8.03899)
+
+[node name="Peak4" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-32.7087, -3, -62.9751)
+rotation = Vector3(0, 2.80998, 0)
+scale = Vector3(15.4025, 17.7315, 15.4025)
+
+[node name="Mesa5" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(44.8065, -3, 16.362)
+rotation = Vector3(0, 3.21141, 0)
+scale = Vector3(10.0196, 7.74197, 10.0196)
+
+[node name="Peak5" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-54.475, -3, 22.4884)
+rotation = Vector3(0, 3.61283, 0)
+scale = Vector3(20.4749, 28.4894, 20.4749)
+
+[node name="Mesa6" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(19.771, -3, -42.253)
+rotation = Vector3(0, 4.01426, 0)
+scale = Vector3(12.3784, 11.2898, 12.3784)
+
+[node name="Peak6" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(22.8865, -3, 72.9568)
+rotation = Vector3(0, 4.41568, 0)
+scale = Vector3(15.7853, 27.249, 15.7853)
+
+[node name="Mesa7" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-40.4978, -3, -23.4672)
+rotation = Vector3(0, 4.81711, 0)
+scale = Vector3(11.7111, 13.8937, 11.7111)
+
+[node name="Peak7" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(66.9476, -3, -14.7212)
+rotation = Vector3(0, 5.21853, 0)
+scale = Vector3(19.0457, 15.0998, 19.0457)
+
+[node name="Mesa8" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-24.4962, -3, 34.8467)
+rotation = Vector3(0, 5.61996, 0)
+scale = Vector3(9.73633, 7.63834, 9.73633)
+
+[node name="Peak8" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-7.92639, -3, -61.1442)
+rotation = Vector3(0, 6.02139, 0)
+scale = Vector3(13.01, 20.6714, 13.01)
+
+[node name="Mesa9" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(34.7547, -3, 29.2882)
+rotation = Vector3(0, 6.42281, 0)
+scale = Vector3(10.189, 9.96145, 10.189)
+
+[node name="Peak9" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-61.1377, -3, 2.5316)
+rotation = Vector3(0, 6.82424, 0)
+scale = Vector3(14.6698, 36.4797, 14.6698)
+
+[node name="Mesa10" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(32.2756, -3, -32.1222)
+rotation = Vector3(0, 7.22566, 0)
+scale = Vector3(11.6548, 8.36911, 11.6548)
+
+[node name="Peak10" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-3.30211, -3, 71.5063)
+rotation = Vector3(0, 7.62709, 0)
+scale = Vector3(13.634, 23.1069, 13.634)
+
+[node name="Mesa11" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-30.7094, -3, -36.7953)
+rotation = Vector3(0, 8.02851, 0)
+scale = Vector3(11.84, 11.4556, 11.84)
+
+[node name="Peak11" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(70.0616, -3, 9.42185)
+rotation = Vector3(0, 8.42994, 0)
+scale = Vector3(20.4285, 32.624, 20.4285)
+
+[node name="Mesa12" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-34.9696, -3, 24.3346)
+rotation = Vector3(0, 8.83137, 0)
+scale = Vector3(8.1926, 9.52362, 8.1926)
+
+[node name="Peak12" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(13.6812, -3, -60.8354)
+rotation = Vector3(0, 9.23279, 0)
+scale = Vector3(14.1098, 36.6298, 14.1098)
+
+[node name="Mesa13" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(23.4376, -3, 40.8944)
+rotation = Vector3(0, 9.63422, 0)
+scale = Vector3(9.88807, 12.2435, 9.88807)
+
+[node name="Peak13" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-61.8434, -3, -19.7242)
+rotation = Vector3(0, 10.0356, 0)
+scale = Vector3(21.1455, 25.0124, 21.1455)
+
+[node name="Mesa14" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(38.9011, -3, -17.9773)
+rotation = Vector3(0, 10.4371, 0)
+scale = Vector3(9.47977, 11.4909, 9.47977)
+
+[node name="Peak14" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-24.0292, -3, 57.4305)
+rotation = Vector3(0, 10.8385, 0)
+scale = Vector3(17.8459, 35.5477, 17.8459)
+
+[node name="Mesa15" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-14.8265, -3, -41.2098)
+rotation = Vector3(0, 11.2399, 0)
+scale = Vector3(9.31592, 14.9803, 9.31592)
+
+[node name="Peak15" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(59.4793, -3, 31.2535)
+rotation = Vector3(0, 11.6413, 0)
+scale = Vector3(12.9091, 15.1308, 12.9091)
+
+[node name="Mesa16" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-40.3869, -3, 10.6501)
+rotation = Vector3(0, 12.0428, 0)
+scale = Vector3(11.7647, 13.3366, 11.7647)
+
+[node name="Peak16" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(35.3886, -3, -55.0496)
+rotation = Vector3(0, 12.4442, 0)
+scale = Vector3(12.6353, 23.1589, 12.6353)
+
+[node name="Mesa17" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(8.13034, -3, 47.2789)
+rotation = Vector3(0, 12.8456, 0)
+scale = Vector3(11.1747, 14.7686, 11.1747)
+
+[node name="Peak17" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-58.6814, -3, -45.4362)
+rotation = Vector3(0, 13.247, 0)
+scale = Vector3(12.1148, 31.2973, 12.1148)
+
+[node name="Mesa18" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(45.6153, -3, -3.78418)
+rotation = Vector3(0, 13.6485, 0)
+scale = Vector3(11.2218, 9.1346, 11.2218)
+
+[node name="Peak18" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-47.407, -3, 51.2572)
+rotation = Vector3(0, 14.0499, 0)
+scale = Vector3(13.1155, 24.4344, 13.1155)
+
+[node name="Mesa19" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(0.210367, -3, -44.1756)
+rotation = Vector3(0, 14.4513, 0)
+scale = Vector3(13.7229, 14.0068, 13.7229)
+
+[node name="Peak19" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(41.8423, -3, 46.114)
+rotation = Vector3(0, 14.8528, 0)
+scale = Vector3(17.0059, 18.2876, 17.0059)
+
+[node name="Mesa20" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-47.1867, -3, -4.36741)
+rotation = Vector3(0, 15.2542, 0)
+scale = Vector3(13.2231, 9.38756, 13.2231)
+
+[node name="Peak20" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(55.5778, -3, -42.1926)
+rotation = Vector3(0, 15.6556, 0)
+scale = Vector3(18.0897, 17.6681, 18.0897)
+
+[node name="Mesa21" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-8.28778, -3, 45.5904)
+rotation = Vector3(0, 16.057, 0)
+scale = Vector3(11.2363, 13.229, 11.2363)
+
+[node name="Peak21" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-36.0155, -3, -57.2154)
+rotation = Vector3(0, 16.4585, 0)
+scale = Vector3(12.0057, 21.7797, 12.0057)
+
+[node name="Mesa22" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(39.6749, -3, 10.8675)
+rotation = Vector3(0, 16.8599, 0)
+scale = Vector3(13.5746, 14.0298, 13.5746)
+
+[node name="Peak22" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(-65.5059, -3, 33.628)
+rotation = Vector3(0, 17.2613, 0)
+scale = Vector3(15.0751, 15.3902, 15.0751)
+
+[node name="Mesa23" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(16.3825, -3, -44.2082)
+rotation = Vector3(0, 17.6627, 0)
+scale = Vector3(13.6817, 7.68523, 13.6817)
+
+[node name="Peak23" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(25.1652, -3, 61.792)
+rotation = Vector3(0, 18.0642, 0)
+scale = Vector3(12.6921, 32.2545, 12.6921)
+
+[node name="Mesa24" parent="Horizon" instance=ExtResource("12")]
+position = Vector3(-41.8972, -3, -19.8482)
+rotation = Vector3(0, 18.4656, 0)
+scale = Vector3(8.77035, 10.8023, 8.77035)
+
+[node name="Peak24" parent="Horizon" instance=ExtResource("13")]
+position = Vector3(64.9749, -3, -20.0432)
+rotation = Vector3(0, 18.867, 0)
+scale = Vector3(14.6506, 34.9384, 14.6506)
+
+[node name="Markings" type="Node3D" parent="."]
+
+[node name="Paint1" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.32, 0.006, 5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.068,1,10)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint2" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.49, 0.006, 7)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.11,1,6)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint3" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 4.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint4" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 4.55)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint5" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 5.1)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint6" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 5.65)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint7" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 6.2)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint8" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 6.75)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint9" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 7.300000000000001)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint10" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 7.8500000000000005)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint11" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 8.4)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint12" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 8.95)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint13" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.68, 0.006, 9.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint14" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, -2.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint15" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, -0.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint16" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, 1.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint17" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, 2.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint18" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, 4.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint19" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, 5.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint20" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, 7.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint21" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4, 0.006, 8.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint22" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, -2.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint23" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, -0.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint24" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, 1.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint25" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, 2.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint26" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, 4.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint27" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, 5.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint28" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, 7.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint29" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-14, 0.006, 8.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint30" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.03, 0.006, 5.61)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.45,1,0.1)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint31" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.2, 0.006, 5.79)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.1,1,0.35)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint32" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.03, 0.006, 8.39)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.45,1,0.1)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint33" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-2.2, 0.006, 8.21)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.1,1,0.35)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint34" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-0.37, 0.006, 2)
+rotation = Vector3(0, 0.4886921905584123, 0)
+scale = Vector3(0.83,1,0.12)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint35" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-0.37, 0.006, 3.5)
+rotation = Vector3(0, 0.4886921905584123, 0)
+scale = Vector3(0.83,1,0.12)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint36" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-4.5, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint37" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-5.1, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint38" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-5.7, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint39" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-6.3, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint40" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-6.9, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint41" type="MeshInstance3D" parent="Markings"]
+position = Vector3(-7.5, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint42" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.32, 0.006, 5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.068,1,10)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint43" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.49, 0.006, 7)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.11,1,6)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint44" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 4.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint45" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 4.55)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint46" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 5.1)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint47" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 5.65)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint48" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 6.2)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint49" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 6.75)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint50" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 7.300000000000001)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint51" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 7.8500000000000005)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint52" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 8.4)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint53" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 8.95)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint54" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.68, 0.006, 9.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.18,1,0.07)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint55" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, -2.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint56" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, -0.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint57" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, 1.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint58" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, 2.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint59" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, 4.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint60" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, 5.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint61" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, 7.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint62" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4, 0.006, 8.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint63" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, -2.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint64" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, -0.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint65" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, 1.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint66" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, 2.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint67" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, 4.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint68" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, 5.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint69" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, 7.0)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint70" type="MeshInstance3D" parent="Markings"]
+position = Vector3(14, 0.006, 8.5)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.09,1,0.74)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint71" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.03, 0.006, 5.61)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.45,1,0.1)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint72" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.2, 0.006, 5.79)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.1,1,0.35)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint73" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.03, 0.006, 8.39)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.45,1,0.1)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint74" type="MeshInstance3D" parent="Markings"]
+position = Vector3(2.2, 0.006, 8.21)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.1,1,0.35)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint75" type="MeshInstance3D" parent="Markings"]
+position = Vector3(0.37, 0.006, 2)
+rotation = Vector3(0, -0.4886921905584123, 0)
+scale = Vector3(0.83,1,0.12)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint76" type="MeshInstance3D" parent="Markings"]
+position = Vector3(0.37, 0.006, 3.5)
+rotation = Vector3(0, -0.4886921905584123, 0)
+scale = Vector3(0.83,1,0.12)
+cast_shadow = 0
+mesh = SubResource("gold")
+
+[node name="Paint77" type="MeshInstance3D" parent="Markings"]
+position = Vector3(4.5, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint78" type="MeshInstance3D" parent="Markings"]
+position = Vector3(5.1, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint79" type="MeshInstance3D" parent="Markings"]
+position = Vector3(5.7, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint80" type="MeshInstance3D" parent="Markings"]
+position = Vector3(6.3, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint81" type="MeshInstance3D" parent="Markings"]
+position = Vector3(6.9, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Paint82" type="MeshInstance3D" parent="Markings"]
+position = Vector3(7.5, 0.006, 2.8)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.28,1,0.075)
+cast_shadow = 0
+mesh = SubResource("white")
+
+[node name="Stencil0" type="Label3D" parent="Markings"]
+position = Vector3(-6, 0.012, 3.6)
+rotation = Vector3(-1.570796,0,0)
+pixel_size = 0.006
+font_size = 70
+outline_size = 0
+modulate = Color(0.89,0.94,0.98,1)
+text = "01   RAMP"
+
+[node name="Stencil1" type="Label3D" parent="Markings"]
+position = Vector3(6, 0.012, 3.6)
+rotation = Vector3(-1.570796,0,0)
+pixel_size = 0.006
+font_size = 70
+outline_size = 0
+modulate = Color(0.89,0.94,0.98,1)
+text = "02   STAIRS"
+
+[node name="Stencil2" type="Label3D" parent="Markings"]
+position = Vector3(2, 0.012, -2.65)
+rotation = Vector3(-1.570796,0,0)
+pixel_size = 0.006
+font_size = 70
+outline_size = 0
+modulate = Color(0.89,0.94,0.98,1)
+text = "03"
+
+[node name="Stencil3" type="Label3D" parent="Markings"]
+position = Vector3(-13, 0.012, 1)
+rotation = Vector3(-1.570796,0,0)
+pixel_size = 0.006
+font_size = 70
+outline_size = 0
+modulate = Color(0.89,0.94,0.98,1)
+text = "04   DEBRIS"
+
+[node name="Stencil4" type="Label3D" parent="Markings"]
+position = Vector3(12, 0.012, 11)
+rotation = Vector3(-1.570796,0,0)
+pixel_size = 0.006
+font_size = 70
+outline_size = 0
+modulate = Color(0.89,0.94,0.98,1)
+text = "05   COVER"
+
+[node name="Stencil5" type="Label3D" parent="Markings"]
+position = Vector3(0, 0.012, 9.47)
+rotation = Vector3(-1.570796,0,0)
+pixel_size = 0.006
+font_size = 70
+outline_size = 0
+modulate = Color(0.89,0.94,0.98,1)
+text = "07    //    DEPLOY"
