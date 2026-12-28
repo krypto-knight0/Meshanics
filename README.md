@@ -1,6 +1,6 @@
 # Meshanics
 
-Meshanics is a Linux and Android project for procedural character animation in Godot 4.7.2. It builds on the Meshembly model viewer. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
+Meshanics is a Linux project for procedural character animation in Godot 4.7.2. It builds on the Meshembly model viewer. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
 
 ![Tempo in the model library with the On comms pose selected](docs/screenshots/viewer.webp)
 
@@ -39,7 +39,7 @@ Choose **Import MMD** and select a PMX, PMD, ZIP or supported RAR file. If an ar
 
 ## Build and run
 
-Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press **F5**. Install matching export templates for release builds. The commands below run from the directory containing `project.godot` and assume the editor executable is named `godot` on your PATH. All presets are also available under **Project → Export**.
+Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press **F5**. Install matching export templates for release builds. The commands below run from the directory containing `project.godot` and assume the editor executable is named `godot` on your PATH. The Linux preset is also available under **Project → Export**.
 
 ### Linux x86-64
 
@@ -53,31 +53,9 @@ chmod +x build/linux/Meshanics.x86_64
 ./build/linux/Meshanics.x86_64
 ```
 
-Distribute the executable, `Meshanics.pck` and the notice together. Restore the executable bit with `chmod +x` if you unpack a build made on Windows.
+Distribute the executable, `Meshanics.pck` and the notice together. **F11** toggles fullscreen and **Esc** opens the exit dialog from the character viewer.
 
-### Android test build
-
-Install the matching Godot export templates and configure the Java and Android SDK paths in the editor. The Android preset builds a signed debug APK for ARM64 and ARM32 with package ID `com.kryptoknight0.meshanics`.
-
-```sh
-mkdir -p build/android
-touch build/.gdignore
-godot --headless --import
-godot --headless --export-debug Android build/android/Meshanics-debug.apk
-```
-
-### Optional Windows x86-64 export
-
-In PowerShell, run the following commands with the standard editor on your PATH.
-
-```powershell
-godot --headless --import
-.\build.ps1 -Target 'Windows Desktop'
-```
-
-Launch `build\Meshanics.exe`. Keep `Meshanics.pck` and `RAR-NOTICE.md` beside it. **F11** toggles fullscreen and **Esc** opens the exit dialog.
-
-[build-windows.ps1](build-windows.ps1) is a shortcut for the Windows target. The [PowerShell helper](build.ps1) also accepts `-Target Linux`. Both scripts use the same settings.
+If you use PowerShell, the [build helper](build.ps1) exports Linux x86-64 with `./build.ps1 -Target Linux`.
 
 | Setting | Default | Override |
 | --- | --- | --- |
@@ -85,8 +63,8 @@ Launch `build\Meshanics.exe`. Keep `Meshanics.pck` and `RAR-NOTICE.md` beside it
 | Templates | Godot’s installed templates | `-Templates` or `$env:GODOT_TEMPLATES` |
 | Output | `build/` beside the project file | `-OutputDir` |
 
-Command-line arguments take precedence over environment variables. If you supply a template directory, point it at the folder containing the release template files.
+Command-line arguments take precedence over environment variables. If you supply a template directory, point it at the folder containing the Linux release template.
 
 ## Credits
 
-Meshanics includes six original rigged characters, their texture atlases, procedural animation previews and cel shaders. The GDScript RAR reader draws on [RARLAB's format notes](https://www.rarlab.com/technote.htm) and [rardecode by Nicholas Waples](https://github.com/nwaples/rardecode). All presets include the [BSD notice](art/RAR-NOTICE.md).
+Meshanics includes six original rigged characters, their texture atlases, procedural animation previews and cel shaders. The GDScript RAR reader draws on [RARLAB's format notes](https://www.rarlab.com/technote.htm) and [rardecode by Nicholas Waples](https://github.com/nwaples/rardecode). The Linux preset includes the [BSD notice](art/RAR-NOTICE.md).

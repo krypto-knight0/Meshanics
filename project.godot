@@ -22,7 +22,6 @@ window/vsync/vsync_mode=1
 pointing/emulate_mouse_from_touch=true
 
 [rendering]
-textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
 textures/default_filters/anisotropic_filtering_level=3

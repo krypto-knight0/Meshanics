@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory)][ValidateSet('Windows Desktop', 'Linux')][string]$Target,
+    [ValidateSet('Linux')][string]$Target = 'Linux',
     [string]$Godot = $env:GODOT,
     [string]$Templates = $env:GODOT_TEMPLATES,
     [string]$OutputDir = (Join-Path $PSScriptRoot 'build')
@@ -13,11 +13,7 @@ if (-not $Godot) {
     }
     $Godot = $editor.Source
 }
-$targets = @{
-    'Windows Desktop' = @('Meshanics.exe', 'windows_release_x86_64.exe')
-    'Linux' = @('linux/Meshanics.x86_64', 'linux_release.x86_64')
-}
-$destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath((Join-Path $OutputDir $targets[$Target][0]))
+$destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath((Join-Path $OutputDir 'linux/Meshanics.x86_64'))
 $folder = Split-Path -Parent $destination
 [IO.Directory]::CreateDirectory($folder) | Out-Null
 [IO.File]::WriteAllText((Join-Path $folder '.gdignore'), '')
@@ -26,7 +22,7 @@ $original = [IO.File]::ReadAllText($presets)
 $local = $original
 # A local template directory is optional. Never commit machine-specific paths.
 if ($Templates) {
-    $template = Join-Path $Templates $targets[$Target][1]
+    $template = Join-Path $Templates 'linux_release.x86_64'
     $path = (Resolve-Path -LiteralPath $template).Path.Replace('\','/')
     $start = $original.IndexOf('name="' + $Target + '"')
     if ($start -lt 0) { throw "Missing preset for $Target" }
