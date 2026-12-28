@@ -17,6 +17,7 @@ var yaw := 0.
 var pitch := 0.
 var zoom := 1.
 var dragging := false
+var touches: Dictionary[int, Vector2] = {}
 signal changed(active: bool)
 
 func _ready():
@@ -63,6 +64,7 @@ func open(active: bool):
 			models.append(model)
 		select(0)
 	dragging = false
+	touches.clear()
 	viewer.visible = active
 	lighting.visible = active
 	pivot.visible = active
@@ -95,7 +97,31 @@ func _frame():
 	camera.v_offset = camera.size*.045
 	viewer.queue_redraw()
 
+func _rotate_model(delta: Vector2):
+	yaw -= delta.x*.009
+	pitch = clampf(pitch+delta.y*.009,-1.54,1.54)
+	_frame()
+
 func _orbit(event: InputEvent):
+	# Let buttons use mouse emulation, but only process each orbit gesture once.
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION: return
+	if event is InputEventScreenTouch:
+		if event.pressed and not event.canceled:
+			touches[event.index] = event.position
+			if event.double_tap: reset()
+		else:
+			touches.erase(event.index)
+	elif event is InputEventScreenDrag and touches.has(event.index):
+		if touches.size()==1:
+			_rotate_model(event.relative)
+		elif touches.size()==2:
+			var ids := touches.keys()
+			var other := touches[ids[1] if ids[0]==event.index else ids[0]]
+			var old_span := other.distance_to(touches[event.index])
+			if old_span>1.:
+				zoom = clampf(zoom*other.distance_to(event.position)/old_span,.65,2.8)
+				_frame()
+		touches[event.index] = event.position
 	if event is InputEventMouseButton:
 		if event.button_index==MOUSE_BUTTON_LEFT:
 			dragging = event.pressed
@@ -105,10 +131,7 @@ func _orbit(event: InputEvent):
 			_frame()
 	elif event is InputEventMouseMotion and dragging:
 		dragging = (event.button_mask & MOUSE_BUTTON_MASK_LEFT)!=0
-		if dragging:
-			yaw -= event.relative.x*.009
-			pitch = clampf(pitch+event.relative.y*.009,-1.54,1.54)
-			_frame()
+		if dragging: _rotate_model(event.relative)
 
 func _tab(b: Button,hot: bool,i: int):
 	var on := viewer.visible==(i==1)
@@ -142,7 +165,8 @@ func _draw_viewer():
 	hud._text(viewer,"MK  /  %02d     %s" % [selected+1,Weapon.TYPES[selected].to_upper()],550,153,21,model.tint,hud.mono)
 	hud._text(viewer,model.name,546,220,68,hud.WHITE,hud.title)
 	hud._line(viewer,550,766,1528,766)
-	hud._text(viewer,"Drag to rotate     /     Scroll to zoom     /     ←  →  Switch weapon",551,825,20,hud.WHITE,hud.regular,625)
+	var hint := "Drag to rotate     /     Pinch to zoom     /     Double-tap to reset" if OS.has_feature("mobile") else "Drag to rotate     /     Scroll to zoom     /     ←  →  Switch weapon"
+	hud._text(viewer,hint,551,825,20,hud.WHITE,hud.regular,625)
 
 	if show_grips:
 		var primary := camera.unproject_position(model.get_node("PrimaryGrip").global_position)

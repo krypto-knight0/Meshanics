@@ -1,6 +1,6 @@
 # Meshanics
 
-Meshanics is a Windows and Linux project for procedural character animation in Godot 4.7.2. It builds on the Meshembly model viewer. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
+Meshanics is a Linux and Android project for procedural character animation in Godot 4.7.2. It builds on the Meshembly model viewer. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
 
 ![Tempo in the model library with the On comms pose selected](docs/screenshots/viewer.webp)
 
@@ -25,7 +25,7 @@ The four tools below the character name control the preview.
 
 ## Inspect weapons
 
-Choose **Weapons** from the portrait or character library. Pick a silhouette or use the left and right arrow keys. Drag to rotate, scroll to zoom, and double-click to reset the view. **Characters** or **Esc** returns you to your previous view.
+Choose **Weapons** from the portrait or character library. Pick a silhouette or use the left and right arrow keys. Drag to rotate, scroll or pinch to zoom, and double-click or double-tap to reset the view. **Characters** or **Esc** returns you to your previous view.
 
 ![Bastion with its two grip points highlighted](docs/screenshots/weapons.webp)
 
@@ -39,7 +39,7 @@ Choose **Import MMD** and select a PMX, PMD, ZIP or supported RAR file. If an ar
 
 ## Build and run
 
-Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press **F5**. Install matching export templates for release builds. The commands below run from the directory containing `project.godot` and assume the editor executable is named `godot` on your PATH. Both presets are also available under **Project → Export**.
+Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press **F5**. Install matching export templates for release builds. The commands below run from the directory containing `project.godot` and assume the editor executable is named `godot` on your PATH. All presets are also available under **Project → Export**.
 
 ### Linux x86-64
 
@@ -55,7 +55,18 @@ chmod +x build/linux/Meshanics.x86_64
 
 Distribute the executable, `Meshanics.pck` and the notice together. Restore the executable bit with `chmod +x` if you unpack a build made on Windows.
 
-### Windows x86-64
+### Android test build
+
+Install the matching Godot export templates and configure the Java and Android SDK paths in the editor. The Android preset builds a signed debug APK for ARM64 and ARM32 with package ID `com.kryptoknight0.meshanics`.
+
+```sh
+mkdir -p build/android
+touch build/.gdignore
+godot --headless --import
+godot --headless --export-debug Android build/android/Meshanics-debug.apk
+```
+
+### Optional Windows x86-64 export
 
 In PowerShell, run the following commands with the standard editor on your PATH.
 
@@ -78,4 +89,4 @@ Command-line arguments take precedence over environment variables. If you supply
 
 ## Credits
 
-Meshanics includes six original rigged characters, their texture atlases, procedural animation previews and cel shaders. The GDScript RAR reader draws on [RARLAB's format notes](https://www.rarlab.com/technote.htm) and [rardecode by Nicholas Waples](https://github.com/nwaples/rardecode). Both presets include the [BSD notice](art/RAR-NOTICE.md).
+Meshanics includes six original rigged characters, their texture atlases, procedural animation previews and cel shaders. The GDScript RAR reader draws on [RARLAB's format notes](https://www.rarlab.com/technote.htm) and [rardecode by Nicholas Waples](https://github.com/nwaples/rardecode). All presets include the [BSD notice](art/RAR-NOTICE.md).
