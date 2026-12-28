@@ -17,6 +17,12 @@ void vertex(){
 	hidden_weight = bone_mask(VERTEX_ID);
 }
 float bell(float x){return exp(-x*x);}
+vec3 skin_shade(float facing, float blend, float softness) {
+	float feather=.0075+1.125*softness;
+	float warm=smoothstep(.1225-feather,.1225+feather,facing);
+	float soft=smoothstep(-.6,.88,facing);
+	return mix(vec3(.85,.78,.83),vec3(.993,1.,.998),mix(soft,warm,.56*blend));
+}
 void fragment(){
 	if(hidden_weight>0.) discard;
 	vec3 n = normalize(NORMAL);
@@ -40,6 +46,8 @@ void fragment(){
 		bool swatch=UV.x>.875 && UV.y>.375 && UV.y<.5;
 		bool webbing=!selene && UV.x>.704 && UV.x<.875 && UV.y>.4375 && UV.y<.50;
 		float v=2.*UV.y;
+		bool skin_swatch=swatch && UV.x<.922 && UV.y<.415;
+		bool gale_skin=gale && (skin_swatch || (UV.x<.269 && UV.y>.4375 && UV.y<.5));
 		if(UV.y<.4375 && UV.x<.44){
 			vec2 uv=vec2(UV.x/.4375,v/.875);
 			// Same millimetre-space arcs as the upper lash roots in vesper_eyes.
@@ -63,25 +71,23 @@ void fragment(){
 			vec3 key_dir=normalize(vec3(-.54,.65,.78));
 			float c=cos(face_angle), s=sin(face_angle);
 			key_dir.xz=mat2(vec2(c,-s),vec2(s,c))*key_dir.xz;
-			float facing=dot(n,key_dir);
-			float feather=.0075+1.125*face_style.z;
-			float warm=smoothstep(.1225-feather,.1225+feather,facing);
-			float soft=smoothstep(-.6,.88,facing);
-			float face_lit=mix(soft,warm,.56*face_style.x);
-			vec3 shade=mix(vec3(.85,.78,.83),vec3(.993,1.,.998),face_lit);
+			vec3 shade=skin_shade(dot(n,key_dir),face_style.x,face_style.z);
 			shade*=mix(vec3(.81,.75,.85),vec3(1.),fringe);
 			col=base*mix(vec3(1.),shade,1.25*face_style.y*shade_depth);
 			float cheek=bell((abs(uv.x-.5)-.255)*11.)*bell((uv.y-.53)*17.);
 			col*=mix(vec3(1.),vec3(1.,.993,.996),cheek);
 			col+=vec3(.11,.072,.061)*bell((uv.x-.5)*64.)*bell((uv.y-.56)*32.);
 			col+=edge*.13*rim;
-		}else if(((delta || gale) && swatch && UV.x<.922 && UV.y<.415) || (gale && UV.x<.269 && UV.y>.4375 && UV.y<.5)){
-			float warm=smoothstep(-.065,.31,tailored_key);
-			col=base*mix(vec3(.85,.78,.83),vec3(.993,1.,.998),.44*diffuse+.56*warm);
-			if(gale){
-				col=base*mix(vec3(.68,.60,.67),vec3(1.06,1.02,1.),.67*diffuse+.33*warm);
-				col+=vec3(.041,.026,.018)*pow(max(0.,dot(n,normalize(vec3(-.36,.56,1.)))),14.);
+		}else if(gale_skin || (delta && skin_swatch)){
+			vec3 shade=skin_shade(tailored_key,1.,.16);
+			if(gale_skin){
+				// Sample unpainted skin beside the cheek. Gale's body vertices
+				// bake occlusion into a #a66449 tint on a neutral atlas patch.
+				vec3 skin=textureLod(atlas,vec2(.035,.24),0.).rgb;
+				base=skin*(COLOR.r/(166./255.));
+				shade=mix(vec3(1.),shade,shade_depth);
 			}
+			col=base*shade;
 			col+=edge*.13*rim;
 		}else if(UV.y<.375 && UV.x>.875){
 			float u=(UV.x*2048.-1800.)/240.;
@@ -131,7 +137,7 @@ void fragment(){
 			col=mix(col,metal,swatch?smoothstep(.91,.95,v):0.);
 			col+=edge*(.008+.119*rim)*smoothstep(.25,.8,length(n.xy));
 		}
-		if(UV.y>=.4375 || UV.x>=.44){
+		if(!gale_skin && (UV.y>=.4375 || UV.x>=.44)){
 			col*=max(.0,1.+(1.-shade_depth)*(1.-lit)*.58);
 		}
 	}else{

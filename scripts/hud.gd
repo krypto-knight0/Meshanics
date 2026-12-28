@@ -47,12 +47,13 @@ var can_filter := false
 var light_tabs: Array[Button] = []
 var defaults: Button
 
-const ACCENT := Color("7bf2d7")
+const ACCENT := Color("5cf1e5")
+const AMBER := Color("ffad52")
 const WHITE := Color("f5f8fc")
 const DIM := Color("b6c7d7")
-const INK := Color("101628")
+const INK := Color("081924")
 const RULE := Color(0.8,0.9,1,0.20)
-const DARK := Color(0.068,0.097,0.168,0.91)
+const DARK := Color("081925ed")
 var title := _font("Segoe UI",700)
 var regular := _font("Segoe UI",500)
 var mono := _font("Consolas",600)
@@ -79,7 +80,7 @@ var message := "":
 const IMPORT_TIP := "Select a PMX, PMD, ZIP or RAR. Choose a model if the archive contains several."
 var ignore_import_hover := false
 var busy := false
-const LOGO := preload("res://art/meshembly.svg")
+const LOGO := preload("res://art/meshanics.svg")
 var home_button: Button
 var back_button: Button
 var import_button: Button
@@ -258,16 +259,17 @@ func _line(c: CanvasItem, x: float,y: float,xx: float,yy: float,color := RULE,wi
 func _box(c: CanvasItem, rect: Rect2, fill: Color, radius := 12, border := Color.TRANSPARENT):
 	var style := StyleBoxFlat.new()
 	style.bg_color = fill
-	style.set_corner_radius_all(radius)
+	style.set_corner_radius_all(roundi(radius*.28))
 	if border.a > 0:
 		style.set_border_width_all(2)
 		style.border_color = border
 	c.draw_style_box(style,rect)
 
 func _open_viewer(b: Button, hot: bool):
-	_box(b,Rect2(Vector2.ZERO,b.size),Color("b4fbea") if hot else ACCENT,18)
-	_text(b,"Open viewer",33,62,36,INK,title,245)
-	var x := 291 if hot else 286
+	_poly(b,[0,18,18,0,337,0,337,81,319,99,0,99],Color("abfffa") if hot else ACCENT)
+	_line(b,258,23,258,76,Color("308e92"),2)
+	_text(b,"Open viewer",26,61,34,INK,title,213)
+	var x := 300 if hot else 295
 	_line(b,x-15,50,x+15,50,INK,3)
 	for side in [-1,1]: _line(b,x+15,50,x+2,50+side*13,INK,3)
 
@@ -282,7 +284,7 @@ func _row(b: Button, hot: bool, index: int):
 	var on := selected == index
 	var fill := Color("243f49") if on else (Color("27354b") if hot else DARK)
 	_box(b,Rect2(Vector2.ZERO,b.size),fill,14,ACCENT if on else (DIM if hot else Color.TRANSPARENT))
-	_box(b,Rect2(9,7,70,70),Color("394760"),10)
+	_box(b,Rect2(9,7,70,70),Color("254459"),10)
 	if portraits.has(keys[index]):
 		b.draw_texture_rect(portraits[keys[index]],Rect2(9,7,70,70),false)
 	_text(b,names[index],103,52,30,ACCENT if on else WHITE,title,248)
@@ -321,7 +323,7 @@ func clear_import_highlight():
 
 func _import(b: Button, hot: bool):
 	if b.disabled or (not b.has_focus() and (ignore_import_hover or OS.has_feature("mobile"))): hot = false
-	_box(b,Rect2(0,0,410,76),Color("b4fbea") if hot else ACCENT,14)
+	_box(b,Rect2(0,0,410,76),Color("abfffa") if hot else ACCENT,14)
 	_line(b,29,38,55,38,INK,3)
 	_line(b,42,25,42,51,INK,3)
 	_text(b,"IMPORT MMD" if not busy else "LOADING…",69,47,26,INK,title,158)
@@ -359,7 +361,7 @@ func _make_animations():
 	animation_panel.size = Vector2(363,378)
 	add_child(animation_panel)
 	animation_panel.draw.connect(func():
-		_box(animation_panel,Rect2(Vector2.ZERO,animation_panel.size),Color("101a2ef7"),14)
+		_box(animation_panel,Rect2(Vector2.ZERO,animation_panel.size),Color("0b1f2df7"),14)
 		if available<Motion.ACTIONS.size():
 			_text(animation_panel,"ANIMATION",15,41,20,DIM,mono)
 			_text(animation_panel,"%02d / %02d"%[action+1,available],263,41,18,ACCENT,mono))
@@ -379,13 +381,17 @@ func _brand():
 	var x := 148 if library else 68
 	var size := 64 if library else 82
 	draw_texture_rect(LOGO,Rect2(x,43,size,size),false)
-	_text(self,"Meshanics",x+size+14,87 if library else 86,40 if library else 47,WHITE,title,245)
-	if not library: _text(self,"CHARACTER VIEWER",x+size+16,116,19,ACCENT,mono)
+	_text(self,"MESHANICS",x+size+14,87 if library else 86,38 if library else 47,WHITE,title,318)
+	if not library:
+		_text(self,"OUTPOST 07   /   HANGAR",x+size+16,116,19,ACCENT,mono)
 
 func _identity(x: int, y: int, width: int):
 	var clip: String = Motion.ACTIONS[action] if available else "Static model"
-	var source := "BUILT-IN" if selected < Roster.COUNT else "IMPORTED"
-	_text(self,source,x,y,19,ACCENT,mono)
+	var source := "OPERATOR  /  %02d" % (selected+1) if selected < Roster.COUNT else "IMPORTED"
+	for i in 3:
+		var left := x+12*i
+		_poly(self,[left,y,left+6,y-15,left+13,y-15,left+7,y],AMBER)
+	_text(self,source,x+49,y,19,WHITE,mono)
 	_text(self,names[selected],x-3,y+77 if library else y+100,77 if library else 108,WHITE,title,width)
 	var baseline := y+135 if library else y+170
 	_line(self,x,baseline-33,x+width,baseline-33)
@@ -654,7 +660,7 @@ func _update_light(_value: float):
 	panel.queue_redraw()
 
 func _draw_lighting():
-	_box(panel,Rect2(Vector2.ZERO,panel.size),Color("101a2ef7"),14)
+	_box(panel,Rect2(Vector2.ZERO,panel.size),Color("0b1f2df7"),14)
 	if physics_open:
 		_text(panel,"PHYSICS",16,35,24,ACCENT,title)
 		_text(panel,names[selected].to_upper(),141,34,19,DIM,mono,335)

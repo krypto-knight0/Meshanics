@@ -1,25 +1,32 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+uniform sampler2D hangar : source_color, filter_linear, repeat_disable;
 uniform float library = 0.;
-uniform vec2 offset;
 uniform float focus_x = .5;
+uniform bool armory = false;
 
-// A softly lit cyclorama with a faint grid on the studio floor.
+// The open bay frames the operator. Darken the walls behind the controls.
 void fragment() {
-	vec2 p = (UV - vec2(focus_x,.415) + offset)*vec2(1.77778,1.);
-	float r = length(p);
-	float halo = exp(-3.9*r*r);
-	vec3 col = vec3(.052,.068,.125);
-	col += mix(vec3(.11,.39,.42),vec3(.33,.26,.54),smoothstep(-.46,.43,p.x))*halo;
-	col += vec3(.18,.2,.24)*exp(-9.*r*r);
-	float d = p.y - .25;
-	vec2 uv = vec2(p.x, .46) * 1.1/max(.035,d+.12);
-	vec2 grid = abs(fract(uv+.5)-.5) / max(fwidth(uv),vec2(.001));
-	float rule = 1.-smoothstep(0.,1.,min(grid.x,grid.y));
-	col += vec3(.20,.28,.36)*exp(-abs(d)*11.)*halo;
-	col += vec3(.08,.12,.16)*rule*smoothstep(.01,.19,d)*halo;
-	col *= 1.-.48*smoothstep(.45,1.,r);
-	col *= 1.-library*.34*smoothstep(.23,.35,abs(p.x));
+	vec3 ink = vec3(.019,.055,.086);
+	vec3 col = texture(hangar, UV).rgb;
+	vec2 p = (UV - vec2(focus_x,.5))*vec2(1.77778,1.);
+	float edge = smoothstep(.25,.87,length(p));
+	float header = 1.-smoothstep(.07,.28,UV.y);
+	float rails = smoothstep(.21,.38,abs(p.x));
+	col = mix(col,ink,.10+.22*edge+.24*header);
+	float footer = smoothstep(.45,.82,UV.y)*(1.-smoothstep(.14,.43,UV.x));
+	col = mix(col,ink,.62*footer*(1.-library));
+	col = mix(col,ink,library*(.27+.52*rails));
+	if (armory) {
+		// A dimmed inspection grid keeps silhouettes and grip markers legible.
+		vec2 cell = p*15.;
+		vec2 line = abs(fract(cell+.5)-.5)/max(fwidth(cell),vec2(.001));
+		float grid = 1.-smoothstep(.0,1.,min(line.x,line.y));
+		float cross = (1.-smoothstep(2.,4.,max(line.x,line.y)))*grid;
+		float light = exp(-4.*dot(p,p));
+		col = mix(col,ink,.86) + vec3(.05,.16,.20)*light;
+		col += vec3(.28,.74,.8)*(.075*grid+.25*cross)*(.18+.82*light);
+	}
 	COLOR = vec4(col,1.);
 }

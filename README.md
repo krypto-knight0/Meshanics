@@ -1,6 +1,6 @@
 # Meshanics
 
-Meshanics is a Linux project for procedural character animation in Godot 4.7.2. It builds on the Meshembly model viewer. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
+Meshanics is a Linux project for procedural character animation in Godot 4.7.2. Inspect a rig in motion, compare poses across six operators, import your own models, or explore the training yard at Outpost 07.
 
 ![Tempo in the model library with the On comms pose selected](docs/screenshots/viewer.webp)
 
@@ -29,7 +29,7 @@ Choose **Weapons** from the portrait or character library. Pick a silhouette or 
 
 ![Bastion with its two grip points highlighted](docs/screenshots/weapons.webp)
 
-**Show grips** marks the primary hand in mint and the supporting hand in amber. The markers are reference points for future animation work. Characters do not equip the weapons yet.
+**Show grips** marks the primary hand in mint and the supporting hand in amber. The markers show where each hand would grip the weapon. Characters do not equip the weapons yet.
 
 [Weapon geometry](scripts/weapon.gd) is generated in Godot. Each model uses metres, with +X pointing along the barrel or blade and +Y up. Its local children include `PrimaryGrip`, `SupportGrip` and either `Muzzle` or `Tip`. Only the viewer recenters the model for inspection.
 

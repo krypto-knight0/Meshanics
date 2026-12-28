@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5w7gfv8wcfb"
-path="res://.godot/imported/meshembly.svg-d50b354e9fc2de902180c633d0da3e4e.ctex"
+uid="uid://dorc3bptddug1"
+path="res://.godot/imported/hangar.webp-490144c426cba84696084d329cb51e69.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/meshembly.svg"
-dest_files=["res://.godot/imported/meshembly.svg-d50b354e9fc2de902180c633d0da3e4e.ctex"]
+source_file="res://art/hangar.webp"
+dest_files=["res://.godot/imported/hangar.webp-490144c426cba84696084d329cb51e69.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

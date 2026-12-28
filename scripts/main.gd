@@ -41,7 +41,6 @@ var removing := -1
 var dragging := false
 var bone_press := Vector2.INF
 var bone_target := -1
-var motion := Vector2.ZERO
 var message_id := 0
 
 
@@ -54,6 +53,7 @@ func _ready():
 	backdrop.size = Vector2(1600,900)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	backdrop_material.shader = preload("res://art/studio.gdshader")
+	backdrop_material.set_shader_parameter("hangar",preload("res://art/hangar.webp"))
 	backdrop.material = backdrop_material
 	bg.add_child(backdrop)
 	bg.add_child(platform)
@@ -75,6 +75,7 @@ func _ready():
 	armory.changed.connect(func(active):
 		fingers.clear()
 		dragging = false
+		backdrop_material.set_shader_parameter("armory",active)
 		stage.visible = not active
 		stage.set_process(not active)
 		platform.visible = not active
@@ -605,9 +606,6 @@ func _process(dt):
 		backdrop_material.set_shader_parameter("library",1.)
 		backdrop_material.set_shader_parameter("focus_x",.64)
 		return
-	var point := get_viewport().get_mouse_position()/Vector2(1600,900)
-	motion = motion.lerp((point-Vector2.ONE*0.5).limit_length(0.7)*0.01,1.0-exp(-4*dt))
-	backdrop_material.set_shader_parameter("offset",motion)
 	shade.set_shader_parameter("library",stage.blend)
 	backdrop_material.set_shader_parameter("library",stage.blend)
 	var center := lerpf(.46,.57,stage.blend)

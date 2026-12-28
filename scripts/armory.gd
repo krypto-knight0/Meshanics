@@ -159,7 +159,7 @@ func _reset_button(b: Button,hot: bool):
 func _draw_viewer():
 	var model := models[selected]
 	viewer.draw_texture_rect(hud.LOGO,Rect2(68,43,68,68),false)
-	hud._text(viewer,"Meshanics",150,90,43,hud.WHITE,hud.title)
+	hud._text(viewer,"MESHANICS",150,90,38,hud.WHITE,hud.title)
 	hud._text(viewer,"Weapon library",68,151,29,hud.WHITE,hud.title)
 	hud._text(viewer,"%02d" % models.size(),439,151,22,hud.ACCENT,hud.mono)
 	hud._text(viewer,"MK  /  %02d     %s" % [selected+1,Weapon.TYPES[selected].to_upper()],550,153,21,model.tint,hud.mono)
