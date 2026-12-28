@@ -23,6 +23,16 @@ The four tools below the character name control the preview.
 
 ![Meshanics opening portrait with Vesper at ease](docs/screenshots/portrait.webp)
 
+## Inspect weapons
+
+Choose **Weapons** from the portrait or character library. Pick a silhouette or use the left and right arrow keys. Drag to rotate, scroll to zoom, and double-click to reset the view. **Characters** or **Esc** returns you to your previous view.
+
+![Bastion with its two grip points highlighted](docs/screenshots/weapons.webp)
+
+**Show grips** marks the primary hand in mint and the supporting hand in amber. The markers are reference points for future animation work. Characters do not equip the weapons yet.
+
+[Weapon geometry](scripts/weapon.gd) is generated in Godot. Each model uses metres, with +X pointing along the barrel or blade and +Y up. Its local children include `PrimaryGrip`, `SupportGrip` and either `Muzzle` or `Tip`. Only the viewer recenters the model for inspection.
+
 ## Import MMD models
 
 Choose **Import MMD** and select a PMX, PMD, ZIP or supported RAR file. If an archive contains several models, choose one variant. You can also drop a file into the window.

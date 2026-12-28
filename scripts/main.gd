@@ -19,6 +19,7 @@ var rename_dialog := preload("res://scripts/library_dialog.gd").new()
 var name_field := LineEdit.new()
 var fingers := {}
 var stage := preload("res://scripts/stage.gd").new()
+var armory := preload("res://scripts/armory.gd").new()
 var hud := preload("res://scripts/hud.gd").new()
 var paths := PackedStringArray(Roster.IDS)
 var portrait_id := Roster.DEFAULT_ID
@@ -65,6 +66,15 @@ func _ready():
 	fade.material = shade
 	ui.add_child(fade)
 	ui.add_child(hud)
+	armory.hud = hud
+	ui.add_child(armory)
+	armory.changed.connect(func(active):
+		fingers.clear()
+		dragging = false
+		stage.visible = not active
+		stage.set_process(not active)
+		platform.visible = not active
+		if not active: stage.camera.make_current())
 	hud.navigate.connect(_toggle)
 	hud.light_changed.connect(_lighting)
 	hud.face_changed.connect(_lighting.bind(true))
@@ -356,6 +366,7 @@ func _pick():
 	picker.popup_centered_ratio(0.75)
 
 func _drop(files: PackedStringArray):
+	if armory.viewer.visible: return
 	if files.size() == 0 or hud.busy or confirm.visible or rename_dialog.visible or exit_dialog.visible: return
 	if not hud.library: _toggle()
 	for path in files:
@@ -549,6 +560,12 @@ func _process(dt):
 		if save_delay<=0: _save()
 	if worker.is_started() and not worker.is_alive():
 		_finish(worker.wait_to_finish())
+	armory.visible = not hud.busy
+	if armory.viewer.visible:
+		shade.set_shader_parameter("library",1.)
+		backdrop_material.set_shader_parameter("library",1.)
+		backdrop_material.set_shader_parameter("focus_x",.64)
+		return
 	var point := get_viewport().get_mouse_position()/Vector2(1600,900)
 	motion = motion.lerp((point-Vector2.ONE*0.5).limit_length(0.7)*0.01,1.0-exp(-4*dt))
 	backdrop_material.set_shader_parameter("offset",motion)
@@ -566,6 +583,15 @@ func _request_exit():
 	exit_dialog.open_exit()
 
 func _input(event):
+	if armory.viewer.visible:
+		if event is InputEventKey and event.pressed and not event.echo:
+			match event.keycode:
+				KEY_ESCAPE: armory.open(false)
+				KEY_LEFT: armory.select(armory.selected-1)
+				KEY_RIGHT: armory.select(armory.selected+1)
+				_: return
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed and not event.echo:
 		if not (picker.visible or confirm.visible or rename_dialog.visible or archive_dialog.visible or exit_dialog.visible or hud.busy):
 			get_viewport().set_input_as_handled()
@@ -606,6 +632,7 @@ func _input(event):
 		fingers[event.index] = event.position
 
 func _unhandled_input(event):
+	if armory.viewer.visible and not (event is InputEventKey and event.keycode==KEY_F11): return
 	if hud.busy or picker.visible or confirm.visible or rename_dialog.visible or exit_dialog.visible: return
 	if event.device == InputEvent.DEVICE_ID_EMULATION and event is InputEventMouse: return
 	if event is InputEventKey and event.pressed and not event.echo:
