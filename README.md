@@ -1,6 +1,6 @@
-# Meshembly
+# Meshanics
 
-Meshembly is a 3D character model viewer built with Godot 4.7.2. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
+Meshanics is a Windows and Linux project for procedural character animation in Godot 4.7.2. It builds on the Meshembly model viewer. Inspect a rig in motion, compare the same pose across six original characters, or import a model of your own. Character generation is planned for a future release.
 
 ![Tempo in the model library with the On comms pose selected](docs/screenshots/viewer.webp)
 
@@ -21,15 +21,15 @@ The four tools below the character name control the preview.
 
 ![Selene up close with the model lighting controls open](docs/screenshots/lighting.webp)
 
-![Meshembly opening portrait with Vesper at ease](docs/screenshots/portrait.webp)
+![Meshanics opening portrait with Vesper at ease](docs/screenshots/portrait.webp)
 
 ## Import MMD models
 
-Choose **Import MMD** and select a PMX, PMD, ZIP or supported RAR file. If an archive contains several models, choose one variant. On desktop you can also drop a file into the window. On the Web, use a ZIP with the texture folders intact so the viewer can read them alongside the model.
+Choose **Import MMD** and select a PMX, PMD, ZIP or supported RAR file. If an archive contains several models, choose one variant. You can also drop a file into the window.
 
 ## Build and run
 
-Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press **F5**. Install matching export templates for release builds. The commands below run from the directory containing `project.godot` and assume the editor executable is named `godot` on your PATH. The three presets are also available under **Project → Export**.
+Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press **F5**. Install matching export templates for release builds. The commands below run from the directory containing `project.godot` and assume the editor executable is named `godot` on your PATH. Both presets are also available under **Project → Export**.
 
 ### Linux x86-64
 
@@ -37,26 +37,13 @@ Open [project.godot](project.godot) in the standard Godot 4.7.2 editor and press
 mkdir -p build/linux
 touch build/.gdignore
 godot --headless --import
-godot --headless --export-release "Linux" build/linux/Meshembly.x86_64
+godot --headless --export-release "Linux" build/linux/Meshanics.x86_64
 cp art/RAR-NOTICE.md build/linux/
-chmod +x build/linux/Meshembly.x86_64
-./build/linux/Meshembly.x86_64
+chmod +x build/linux/Meshanics.x86_64
+./build/linux/Meshanics.x86_64
 ```
 
-Distribute the executable, `Meshembly.pck` and the notice together. Restore the executable bit with `chmod +x` if you unpack a build made on Windows.
-
-### Web
-
-```sh
-mkdir -p build/web
-touch build/.gdignore
-godot --headless --import
-godot --headless --export-release "Web" build/web/index.html
-cp art/RAR-NOTICE.md build/web/
-python3 -m http.server 8000 --bind 127.0.0.1 --directory build/web
-```
-
-Open [the local viewer](http://127.0.0.1:8000/) in a WebGL 2 browser. For hosting, serve the entire `build/web/` directory over HTTP or HTTPS with the `.wasm` MIME type set to `application/wasm`. The Web preset uses the Compatibility renderer and a single thread.
+Distribute the executable, `Meshanics.pck` and the notice together. Restore the executable bit with `chmod +x` if you unpack a build made on Windows.
 
 ### Windows x86-64
 
@@ -67,9 +54,9 @@ godot --headless --import
 .\build.ps1 -Target 'Windows Desktop'
 ```
 
-Launch `build\Meshembly.exe`. Keep `Meshembly.pck` and `RAR-NOTICE.md` beside it. **F11** toggles fullscreen and **Esc** opens the exit dialog.
+Launch `build\Meshanics.exe`. Keep `Meshanics.pck` and `RAR-NOTICE.md` beside it. **F11** toggles fullscreen and **Esc** opens the exit dialog.
 
-[build-windows.ps1](build-windows.ps1) is a shortcut for the Windows target. The [PowerShell helper](build.ps1) also accepts `-Target Web` or `-Target Linux`. Both scripts use the same settings.
+[build-windows.ps1](build-windows.ps1) is a shortcut for the Windows target. The [PowerShell helper](build.ps1) also accepts `-Target Linux`. Both scripts use the same settings.
 
 | Setting | Default | Override |
 | --- | --- | --- |
@@ -81,4 +68,4 @@ Command-line arguments take precedence over environment variables. If you supply
 
 ## Credits
 
-Meshembly includes six original rigged characters, their texture atlases, procedural animation previews and cel shaders. The GDScript RAR reader draws on [RARLAB's format notes](https://www.rarlab.com/technote.htm) and [rardecode by Nicholas Waples](https://github.com/nwaples/rardecode). All three presets include the [BSD notice](art/RAR-NOTICE.md).
+Meshanics includes six original rigged characters, their texture atlases, procedural animation previews and cel shaders. The GDScript RAR reader draws on [RARLAB's format notes](https://www.rarlab.com/technote.htm) and [rardecode by Nicholas Waples](https://github.com/nwaples/rardecode). Both presets include the [BSD notice](art/RAR-NOTICE.md).

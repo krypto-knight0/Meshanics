@@ -1,7 +1,7 @@
 config_version=5
 
 [application]
-config/name="Meshembly"
+config/name="Meshanics"
 config/version="0.33.7"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
@@ -24,6 +24,5 @@ pointing/emulate_mouse_from_touch=true
 [rendering]
 textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.web="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
 textures/default_filters/anisotropic_filtering_level=3

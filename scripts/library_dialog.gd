@@ -134,11 +134,11 @@ func _paint():
 	card.draw_rect(Rect2(Vector2.ZERO,card.size),ui.RULE,false,1)
 	card.draw_rect(Rect2(0,0,102,5),tint)
 	if exiting:
-		ui._text(card,"MESHEMBLY",28,48,18,tint,ui.mono)
+		ui._text(card,"MESHANICS",28,48,18,tint,ui.mono)
 		ui._text(card,"EXIT VIEWER?",28,96,42,ui.WHITE,ui.title)
 		ui._line(card,28,121,578,121)
 		for i in 3: ui._line(card,548+i*11,46,554+i*11,34,tint,3)
-		ui._text(card,"Close Meshembly?",28,179,26,ui.WHITE,ui.regular,540)
+		ui._text(card,"Close Meshanics?",28,179,26,ui.WHITE,ui.regular,540)
 		ui._text(card,"Tap outside to cancel." if mobile else "Press Esc or tap outside to cancel.",28,216,19,ui.DIM,ui.regular,540)
 		return
 	if compact:

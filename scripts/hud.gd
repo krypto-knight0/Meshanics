@@ -379,7 +379,7 @@ func _brand():
 	var x := 148 if library else 68
 	var size := 64 if library else 82
 	draw_texture_rect(LOGO,Rect2(x,43,size,size),false)
-	_text(self,"Meshembly",x+size+14,87 if library else 86,40 if library else 47,WHITE,title,245)
+	_text(self,"Meshanics",x+size+14,87 if library else 86,40 if library else 47,WHITE,title,245)
 	if not library: _text(self,"CHARACTER VIEWER",x+size+16,116,19,ACCENT,mono)
 
 func _identity(x: int, y: int, width: int):
@@ -407,7 +407,7 @@ func _draw():
 	var hint_x := 539 if panel.visible and physics_open else 630
 	_box(self,Rect2(hint_x-12,799,357,48),DARK,12)
 	_text(self,"Drag to rotate or pan   /   "+hint,hint_x,830,20,WHITE,regular,336)
-	if OS.has_feature("mobile") or OS.has_feature("web"):
+	if OS.has_feature("mobile"):
 		_text(self,"Use ZIP or RAR to include textures.",69,851,19,DIM)
 
 func _draw_status():

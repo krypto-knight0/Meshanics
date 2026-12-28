@@ -26,7 +26,6 @@ var restoring_portrait := false
 var shade := ShaderMaterial.new()
 var backdrop_material := ShaderMaterial.new()
 var picker := FileDialog.new()
-var web_picker := preload("res://scripts/web_picker.gd").new()
 var archive_dialog := preload("res://scripts/archive_dialog.gd").new()
 var exit_dialog := preload("res://scripts/library_dialog.gd").new()
 var confirm := preload("res://scripts/library_dialog.gd").new()
@@ -114,9 +113,6 @@ func _ready():
 	picker.file_selected.connect(_import)
 	picker.canceled.connect(hud.clear_import_highlight)
 	add_child(picker)
-	if OS.has_feature("web"):
-		web_picker.selected.connect(_import)
-		web_picker.failed.connect(_notice)
 	ui.add_child(archive_dialog)
 	archive_dialog.setup(hud)
 	archive_dialog.chosen.connect(_choose_archive)
@@ -357,10 +353,7 @@ func _toggle():
 func _pick():
 	hud.clear_import_highlight()
 	if hud.busy: return
-	if OS.has_feature("web"):
-		web_picker.open()
-	else:
-		picker.popup_centered_ratio(0.75)
+	picker.popup_centered_ratio(0.75)
 
 func _drop(files: PackedStringArray):
 	if files.size() == 0 or hud.busy or confirm.visible or rename_dialog.visible or exit_dialog.visible: return
@@ -432,20 +425,14 @@ func _import(path: String):
 	reader = Reader.new()
 	_run_import(reader.read.bind(pending,cache_root))
 
-# The single-threaded Web export has no worker threads. Present the loading
-# overlay before parsing, including when reopening a cached character.
 func _run_import(task: Callable):
-	if OS.has_feature("web"):
-		await RenderingServer.frame_post_draw
-		_finish(task.call())
-	elif worker.start(task) != OK:
+	if worker.start(task) != OK:
 		_finish({"error":"Unable to start model import."})
 
 func _choose_archive(path: String):
 	if not path:
 		hud.clear_import_highlight()
 		reader = null
-		web_picker.clear()
 		hud.busy = false
 		if restoring_portrait: _fallback_portrait()
 		else:
@@ -462,7 +449,6 @@ func _finish(result: Dictionary):
 		archive_dialog.open(result.choices)
 		return
 	reader = null
-	web_picker.clear()
 	hud.busy = false
 	var index := paths.find(pending)
 	if "error" in result:
@@ -583,11 +569,7 @@ func _input(event):
 	if event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed and not event.echo:
 		if not (picker.visible or confirm.visible or rename_dialog.visible or archive_dialog.visible or exit_dialog.visible or hud.busy):
 			get_viewport().set_input_as_handled()
-			if OS.has_feature("web"):
-				if hud.panel.visible or hud.animation_panel.visible: hud.close_panel()
-				elif hud.library: _toggle()
-			else:
-				_request_exit()
+			_request_exit()
 			return
 	if (event is InputEventScreenTouch or event is InputEventMouseButton) and event.pressed:
 		if hud.reset_button.has_focus() and not hud.reset_button.get_global_rect().has_point(event.position):

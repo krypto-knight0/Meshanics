@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory)][ValidateSet('Windows Desktop', 'Web', 'Linux')][string]$Target,
+    [Parameter(Mandatory)][ValidateSet('Windows Desktop', 'Linux')][string]$Target,
     [string]$Godot = $env:GODOT,
     [string]$Templates = $env:GODOT_TEMPLATES,
     [string]$OutputDir = (Join-Path $PSScriptRoot 'build')
@@ -14,9 +14,8 @@ if (-not $Godot) {
     $Godot = $editor.Source
 }
 $targets = @{
-    'Windows Desktop' = @('Meshembly.exe', 'windows_release_x86_64.exe')
-    'Web' = @('web/index.html', 'web_nothreads_release.zip')
-    'Linux' = @('linux/Meshembly.x86_64', 'linux_release.x86_64')
+    'Windows Desktop' = @('Meshanics.exe', 'windows_release_x86_64.exe')
+    'Linux' = @('linux/Meshanics.x86_64', 'linux_release.x86_64')
 }
 $destination = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath((Join-Path $OutputDir $targets[$Target][0]))
 $folder = Split-Path -Parent $destination
